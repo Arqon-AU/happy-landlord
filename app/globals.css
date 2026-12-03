@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --brand-primary: #f9d54b;
+  --brand-primary-dark: #c9a200;
+  --brand-primary-light: #fbe07a;
+  --brand-primary-soft: #fff8dc;
+  --brand-primary-text: #3d3530;
+  --brand-accent: #3d3530;
+  --brand-accent-dark: #2b2b2b;
+  --brand-accent-light: #6d645b;
+  --brand-accent-soft: #f4f1eb;
+  --brand-background: #f8f6f2;
+  --brand-surface: #ffffff;
+  --brand-surface-warm: #f4f1eb;
+  --brand-border: #e1d9ca;
+  --brand-border-strong: #c8bfb0;
+  --brand-text: #2b2b2b;
+  --brand-text-muted: #7b756d;
+  --brand-text-light: #8a837b;
+  --brand-text-inverse: #ffffff;
+  --brand-text-disabled: #b8b8b8;
+  --brand-success: #2f8f5b;
+  --brand-success-soft: #e8f2ea;
+  --brand-warning: #b7791f;
+  --brand-warning-soft: #f6efe4;
+  --brand-danger: #d94444;
+  --brand-danger-soft: #fbe3e3;
+  --brand-info: #7a6347;
+  --brand-info-soft: #e8e1d4;
+  --brand-neutral: #75695d;
+  --brand-neutral-soft: #ece7e1;
+  --brand-key-tenant: #4a6f9d;
+  --brand-key-tenant-soft: #eaf1ff;
+}
+
+@theme inline {
+  --color-primary: var(--brand-primary);
+  --color-primary-dark: var(--brand-primary-dark);
+  --color-primary-light: var(--brand-primary-light);
+  --color-primary-soft: var(--brand-primary-soft);
+  --color-primary-text: var(--brand-primary-text);
+  --color-accent: var(--brand-accent);
+  --color-accent-dark: var(--brand-accent-dark);
+  --color-accent-light: var(--brand-accent-light);
+  --color-accent-soft: var(--brand-accent-soft);
+  --color-background: var(--brand-background);
+  --color-surface: var(--brand-surface);
+  --color-surface-warm: var(--brand-surface-warm);
+  --color-border: var(--brand-border);
+  --color-border-strong: var(--brand-border-strong);
+  --color-text: var(--brand-text);
+  --color-text-muted: var(--brand-text-muted);
+  --color-text-light: var(--brand-text-light);
+  --color-text-inverse: var(--brand-text-inverse);
+  --color-text-disabled: var(--brand-text-disabled);
+  --color-success: var(--brand-success);
+  --color-success-soft: var(--brand-success-soft);
+  --color-warning: var(--brand-warning);
+  --color-warning-soft: var(--brand-warning-soft);
+  --color-danger: var(--brand-danger);
+  --color-danger-soft: var(--brand-danger-soft);
+  --color-info: var(--brand-info);
+  --color-info-soft: var(--brand-info-soft);
+  --color-neutral: var(--brand-neutral);
+  --color-neutral-soft: var(--brand-neutral-soft);
+  --color-key-tenant: var(--brand-key-tenant);
+  --color-key-tenant-soft: var(--brand-key-tenant-soft);
+  --radius-card: 1.375rem;
+  --radius-pill: 999px;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--brand-background);
+  color: var(--brand-text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+.page-container--narrow { max-width: 800px; }
+.page-container--wide { max-width: 1180px; }
+
+.terms-page,
+.keymanager-page {
+  --bg: var(--brand-background);
+  --surface: var(--brand-surface);
+  --border: var(--brand-border);
+  --text: var(--brand-text);
+  --text-h: var(--brand-text);
+  --accent: var(--brand-accent);
+  --accent-bg: var(--brand-primary-soft);
+  --accent-soft: var(--brand-accent-soft);
+  --social-bg: var(--brand-surface);
+  --shadow: rgba(61, 53, 48, .1) 0 16px 32px -12px;
+}

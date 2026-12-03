@@ -1,0 +1,249 @@
+/* ── Terms & Conditions page ───────────────────────────────────────────────── */
+
+.terms-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+/* Header */
+.terms-header {
+  background: var(--accent-bg);
+  border-bottom: 1px solid var(--border);
+  padding-block: 56px 40px;
+
+  @media (max-width: 560px) {
+    padding-block: 40px 32px;
+  }
+}
+
+.terms-title {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin: 0 0 16px;
+  color: var(--text-h);
+
+  @media (max-width: 1024px) {
+    font-size: 30px;
+  }
+
+  @media (max-width: 560px) {
+    font-size: 28px;
+  }
+}
+
+.terms-meta {
+  font-size: 14px;
+  color: var(--text);
+  margin: 0 0 4px !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.legal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.legal-meta-item {
+  display: inline-flex;
+  gap: 5px;
+  margin: 0;
+}
+
+.legal-meta-item dt {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.legal-meta-item dt::after {
+  content: ':';
+}
+
+.legal-meta-item dd {
+  margin: 0;
+}
+
+/* Layout */
+.terms-body {
+  flex: 1;
+  display: flex;
+  gap: 0;
+  padding-block: 48px;
+  align-items: flex-start;
+
+  @media (max-width: 860px) {
+    flex-direction: column;
+    padding-block: 32px;
+    gap: 32px;
+  }
+}
+
+/* Table of contents */
+.terms-toc {
+  position: sticky;
+  top: 24px;
+  width: 220px;
+  flex-shrink: 0;
+  margin-right: 48px;
+  background: var(--social-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 20px 20px 16px;
+  box-sizing: border-box;
+
+  @media (max-width: 860px) {
+    position: static;
+    width: 100%;
+    margin-right: 0;
+  }
+
+  @media (max-width: 560px) {
+    padding: 16px;
+  }
+}
+
+.toc-heading {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin: 0 0 12px !important;
+  opacity: 0.6;
+}
+
+.terms-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.terms-toc li {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.terms-toc a.terms-link {
+  color: var(--text);
+  text-decoration: none;
+  display: block;
+  padding: 3px 6px;
+  border-radius: 5px;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    background: var(--accent-bg);
+    color: var(--accent);
+  }
+}
+
+/* Main content */
+.terms-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.terms-section {
+  padding-bottom: 40px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+
+  @media (max-width: 560px) {
+    padding-bottom: 32px;
+    margin-bottom: 32px;
+  }
+
+  &:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+.terms-section-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0 0 16px;
+  letter-spacing: -0.2px;
+
+  @media (max-width: 560px) {
+    font-size: 18px;
+  }
+}
+
+.terms-section p {
+  margin: 0 0 12px !important;
+  color: var(--text);
+}
+
+.terms-section p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.terms-section ul,
+.terms-section ol {
+  padding-left: 24px;
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.terms-section li {
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Highlighted notice */
+.terms-notice {
+  background: var(--accent-bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px !important;
+  margin-top: 16px !important;
+  font-weight: 500;
+  color: var(--text-h) !important;
+}
+
+/* Contact address */
+.terms-contact {
+  font-style: normal;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.terms-contact p {
+  margin: 0 !important;
+}
+
+/* Links */
+a.terms-link {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.15s;
+
+  &:hover {
+    opacity: 0.75;
+    text-decoration: underline;
+  }
+}
+
+

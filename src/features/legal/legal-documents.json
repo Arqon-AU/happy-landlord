@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "documents": {
+    "terms": {
+      "title": "Terms & Conditions",
+      "path": "/keymanager/terms",
+      "revision": "2026-06-18",
+      "effectiveDate": "2026-06-18",
+      "lastUpdated": "2026-06-18"
+    },
+    "privacyPolicy": {
+      "title": "Privacy Policy",
+      "path": "/privacy",
+      "revision": "2026-12-03",
+      "effectiveDate": "2026-12-03",
+      "lastUpdated": "2026-12-03"
+    }
+  }
+}
