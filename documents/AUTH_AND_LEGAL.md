@@ -1,6 +1,6 @@
 # Authentication and legal rollout
 
-The web app uses the same Supabase project and `public.profiles` role/status model as `../HLApp`. Browser and server clients are in `src/lib/supabase/`. `proxy.ts` refreshes cookie sessions on auth and portal routes. Portal pages verify claims, read the profile through RLS, and require `status = approved` plus the matching `agent` or `admin` role. Signup creates a pending agent request; it cannot grant administrator access.
+The web app uses the same Supabase project and `public.profiles` role/status model as `../HLApp`. Browser and server clients are in `src/lib/supabase/`. `proxy.ts` refreshes cookie sessions on auth and portal routes. Everyone signs in through `/login`; `/portal` verifies claims, reads the profile through RLS, and requires `status = approved`. The stored `agent` or `admin` role determines the portal view. Signup creates a pending agent request; it cannot grant administrator access.
 
 ## Public configuration
 

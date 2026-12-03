@@ -4,13 +4,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { createClient } from "@/src/lib/supabase/browser";
-import { SIGNUP_LEGAL, SUPPORT_EMAIL } from "@/src/config/site";
+import { SIGNUP_LEGAL } from "@/src/config/site";
 
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const router = useRouter();
   const params = useSearchParams();
-  const portal = params.get("portal") === "admin" ? "admin" : "agent";
-  const next = `/portal/${portal}`;
+  const next = "/portal";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
@@ -32,7 +31,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           email: email.trim().toLowerCase(),
           password,
           options: {
-            emailRedirectTo: `${window.location.origin}/auth/callback?next=/portal/agent`,
+            emailRedirectTo: `${window.location.origin}/auth/callback`,
             data: {
               full_name: fullName.trim(),
               terms_accepted: true,
@@ -50,7 +49,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           return;
         }
         if (data.session) {
-          router.replace("/portal/agent");
+          router.replace(next);
           router.refresh();
         } else {
           setMessage("Check your email to confirm your account. An administrator must approve access before you can use the portal.");
@@ -60,7 +59,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           email: email.trim().toLowerCase(),
           options: {
             shouldCreateUser: false,
-            emailRedirectTo: `${window.location.origin}/auth/callback?next=${next}`,
+            emailRedirectTo: `${window.location.origin}/auth/callback`,
           },
         });
         if (authError) {
@@ -86,7 +85,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
   return (
     <div className="mx-auto w-full max-w-md rounded-card border border-border bg-surface p-7 shadow-sm sm:p-9">
-      <p className="text-sm font-semibold uppercase tracking-widest text-info">{mode === "signup" ? "Request access" : `${portal === "admin" ? "Admin" : "Sales agent"} portal`}</p>
+      <p className="text-sm font-semibold uppercase tracking-widest text-info">{mode === "signup" ? "Request access" : "Team portal"}</p>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight text-accent">{mode === "signup" ? "Create an account" : "Welcome back"}</h1>
       <p className="mt-3 leading-7 text-text-muted">{mode === "signup" ? "New accounts start as agent requests and require administrator approval." : "Sign in with your email and password or request a magic link."}</p>
       {mode === "login" && params.get("error") === "confirmation" && <p role="alert" className="mt-5 rounded-lg bg-danger-soft p-3 text-sm text-danger">This sign-in link could not be confirmed. Request a new link and try again.</p>}
@@ -106,7 +105,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         <button disabled={busy} className="w-full rounded-xl bg-primary px-5 py-3 font-semibold text-primary-text hover:bg-primary-light disabled:opacity-60">{busy ? "Please wait…" : mode === "signup" ? "Create account" : method === "magic" ? "Email me a sign-in link" : "Sign in"}</button>
       </form>
       <div className="mt-6 flex flex-wrap justify-between gap-3 text-sm">
-        {mode === "login" ? portal === "admin" ? <a href={`mailto:${SUPPORT_EMAIL}?subject=Admin%20portal%20access`} className="font-semibold text-accent underline">Need admin access?</a> : <Link href="/signup" className="font-semibold text-accent underline">Request access</Link> : <Link href="/login" className="font-semibold text-accent underline">Already have an account?</Link>}
+        {mode === "login" ? <Link href="/signup" className="font-semibold text-accent underline">Request access</Link> : <Link href="/login" className="font-semibold text-accent underline">Already have an account?</Link>}
         <Link href="/" className="text-text-muted underline">Back to home</Link>
       </div>
     </div>

@@ -33,10 +33,9 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <p className="text-sm font-semibold uppercase tracking-widest text-info">Our products</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-accent">Built for property operations</h2>
-            <div className="mt-9 grid gap-5 md:grid-cols-3">
+            <div className="mt-9 grid gap-5 md:grid-cols-2">
               <Link href="/keymanager" className="rounded-card border border-border p-7 transition hover:border-primary-dark hover:shadow-md"><span className="text-sm font-semibold text-info">01 / Product</span><h3 className="mt-4 text-xl font-semibold">Key Manager</h3><p className="mt-3 leading-7 text-text-muted">Organise property keys, record checkouts and returns, and follow key movements.</p><span className="mt-6 inline-block font-semibold text-accent">Explore the app →</span></Link>
-              <Link href="/portal/agent" className="rounded-card border border-border p-7 transition hover:border-primary-dark hover:shadow-md"><span className="text-sm font-semibold text-info">02 / Access</span><h3 className="mt-4 text-xl font-semibold">Sales agent portal</h3><p className="mt-3 leading-7 text-text-muted">A secure entry point for authorised agents.</p><span className="mt-6 inline-block font-semibold text-accent">Agent sign in →</span></Link>
-              <Link href="/portal/admin" className="rounded-card border border-border p-7 transition hover:border-primary-dark hover:shadow-md"><span className="text-sm font-semibold text-info">03 / Access</span><h3 className="mt-4 text-xl font-semibold">Admin portal</h3><p className="mt-3 leading-7 text-text-muted">A separate entry point for approved administrators.</p><span className="mt-6 inline-block font-semibold text-accent">Admin sign in →</span></Link>
+              <Link href="/portal" className="rounded-card border border-border p-7 transition hover:border-primary-dark hover:shadow-md"><span className="text-sm font-semibold text-info">02 / Access</span><h3 className="mt-4 text-xl font-semibold">Team portal</h3><p className="mt-3 leading-7 text-text-muted">One secure sign-in for sales agents and administrators. Your approved role determines what you can access.</p><span className="mt-6 inline-block font-semibold text-accent">Sign in →</span></Link>
             </div>
           </div>
         </section>

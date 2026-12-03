@@ -6,17 +6,15 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get("code");
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type");
-  const requestedNext = searchParams.get("next");
-  const next = requestedNext === "/portal/admin" ? requestedNext : "/portal/agent";
   const supabase = await createClient();
 
   if (code) {
     const flowId = searchParams.get("sb_flow_id");
     const { error } = await supabase.auth.exchangeCodeForSession(code, flowId ? { flowId } : undefined);
-    if (!error) return NextResponse.redirect(new URL(next, origin));
+    if (!error) return NextResponse.redirect(new URL("/portal", origin));
   } else if (tokenHash && type === "email") {
     const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: "email" });
-    if (!error) return NextResponse.redirect(new URL(next, origin));
+    if (!error) return NextResponse.redirect(new URL("/portal", origin));
   }
 
   return NextResponse.redirect(new URL("/login?error=confirmation", origin));

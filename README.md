@@ -10,8 +10,8 @@ Project conventions for contributors and AI agents are in [documents/APP_STANDAR
 - `/keymanager` — Key Manager product page
 - `/keymanager/terms` — Key Manager terms
 - `/privacy` — shared Happy Landlord privacy policy
-- `/login`, `/signup` — email/password and magic-link sign-in, and agent registration
-- `/portal/agent`, `/portal/admin` — protected portal entry points
+- `/login`, `/signup` — shared email/password and magic-link sign-in, and agent registration
+- `/portal` — protected portal; the approved profile role determines the view
 
 ## Run
 

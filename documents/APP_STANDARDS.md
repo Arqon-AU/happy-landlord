@@ -50,7 +50,7 @@ Use `@/` imports for project-root paths. Use descriptive file names and consiste
 - Use server rendering for data needed to produce a route's first view. Use TanStack Query for client interactions, mutations, refetching, and cached server state. Keep query keys and query functions close to their feature.
 - `src/lib/query/get-query-client.ts` creates a fresh client on the server and reuses one in the browser. `src/components/layout/app-providers.tsx` owns the client provider. When a route prefetches client data, place `HydrationBoundary` at the route that owns it and avoid leaking data between requests.
 - Keep browser-only packages out of Server Components unless their documented integration supports that boundary. Validate inputs at the boundary where untrusted data enters.
-- Portal pages verify Supabase claims on the server, then read the approved `profiles` role and status under RLS. Never let a signup form assign an admin role. New profiles are agent requests requiring administrator approval.
+- `/portal` verifies Supabase claims on the server, then reads the approved `profiles` role and status under RLS to determine the view. Keep one login for agents and admins; never let a signup form assign an admin role. New profiles are agent requests requiring administrator approval.
 - Legal revisions and canonical paths come from `src/features/legal/legal-documents.json`. The signup trigger and HLApp legal constants must be updated with each revision. See `documents/AUTH_AND_LEGAL.md` before changing signup or policy text.
 
 ## UI and accessibility
