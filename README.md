@@ -10,8 +10,8 @@ Project conventions for contributors and AI agents are in [documents/APP_STANDAR
 - `/keymanager` — Key Manager product page
 - `/keymanager/terms` — Key Manager terms
 - `/privacy` — shared Happy Landlord privacy policy
-- `/login`, `/signup` — shared Key Manager Auth email sign-in and Sales signup
-- `/portal` — authenticated entry point; Sales roles and approval are still being connected
+- `/login`, `/signup` — Key Manager SMS OTP sign-in and explicit Sales registration
+- `/portal` — Sales onboarding, Sales Agent Portal, or Admin Portal based on verified roles
 
 ## Run
 
@@ -20,7 +20,7 @@ npm install
 npm run dev
 ```
 
-Copy `.env.example` to `.env.local`. The public URL and publishable key point to the Key Manager Auth project. `SALES_SUPABASE_URL` and `SALES_SUPABASE_SECRET_KEY` point to the separate Sales project and stay on the server. `.env.local` is ignored by Git. Add `http://localhost:3000/auth/callback` and the production callback URL to Key Manager Auth's allowed redirects. See [documents/AUTH_AND_LEGAL.md](documents/AUTH_AND_LEGAL.md) and [documents/SUPABASE.md](documents/SUPABASE.md).
+Copy `.env.example` to `.env.local`. The public Auth URL and publishable key point to Key Manager. `AUTH_SUPABASE_SECRET_KEY` supports trusted server-side administrator lookups. `NEXT_PUBLIC_SALES_SUPABASE_URL` and the server-only `SALES_SUPABASE_SECRET_KEY` point to the separate Sales project. Both secret keys stay on the server, and `.env.local` is ignored by Git. Enable phone authentication and an SMS provider in Key Manager Auth. See [documents/AUTH_AND_LEGAL.md](documents/AUTH_AND_LEGAL.md) and [documents/SUPABASE.md](documents/SUPABASE.md).
 
 ## Structure
 

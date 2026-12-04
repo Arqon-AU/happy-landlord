@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "db:check": "node scripts/sales-db.mjs check",
     "db:link": "node scripts/sales-db.mjs link",
     "db:baseline": "node scripts/sales-db.mjs baseline",
@@ -23,7 +24,8 @@
     "@tanstack/react-query-devtools": "^5.108.4",
     "next": "16.5.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

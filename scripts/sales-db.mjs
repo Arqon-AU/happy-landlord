@@ -25,8 +25,8 @@ function projectRef(value, name) {
   return match[1];
 }
 
-const salesRef = projectRef(env.SALES_SUPABASE_URL, "SALES_SUPABASE_URL");
-const authRef = projectRef(env.NEXT_PUBLIC_SUPABASE_URL, "NEXT_PUBLIC_SUPABASE_URL");
+const salesRef = projectRef(env.NEXT_PUBLIC_SALES_SUPABASE_URL, "NEXT_PUBLIC_SALES_SUPABASE_URL");
+const authRef = projectRef(env.NEXT_PUBLIC_AUTH_SUPABASE_URL, "NEXT_PUBLIC_AUTH_SUPABASE_URL");
 if (salesRef === authRef) {
   throw new Error("Sales and Key Manager Auth must use different Supabase projects.");
 }
