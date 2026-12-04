@@ -10,8 +10,8 @@ Project conventions for contributors and AI agents are in [documents/APP_STANDAR
 - `/keymanager` — Key Manager product page
 - `/keymanager/terms` — Key Manager terms
 - `/privacy` — shared Happy Landlord privacy policy
-- `/login`, `/signup` — shared email/password and magic-link sign-in, and agent registration
-- `/portal` — protected portal; the approved profile role determines the view
+- `/login`, `/signup` — shared Key Manager Auth email sign-in and Sales signup
+- `/portal` — authenticated entry point; Sales roles and approval are still being connected
 
 ## Run
 
@@ -20,7 +20,7 @@ npm install
 npm run dev
 ```
 
-Copy `.env.example` to `.env.local` and set the public Supabase URL and publishable key. Local development currently uses the same public Supabase project configuration as `../HLApp`; `.env.local` is ignored by Git. Add `http://localhost:3000/auth/callback` and the production callback URL to Supabase Auth's allowed redirect URLs before testing email confirmation or magic links. See [documents/AUTH_AND_LEGAL.md](documents/AUTH_AND_LEGAL.md) for the legal revision and deployment sequence.
+Copy `.env.example` to `.env.local`. The public URL and publishable key point to the Key Manager Auth project. `SALES_SUPABASE_URL` and `SALES_SUPABASE_SECRET_KEY` point to the separate Sales project and stay on the server. `.env.local` is ignored by Git. Add `http://localhost:3000/auth/callback` and the production callback URL to Key Manager Auth's allowed redirects. See [documents/AUTH_AND_LEGAL.md](documents/AUTH_AND_LEGAL.md) and [documents/SUPABASE.md](documents/SUPABASE.md).
 
 ## Structure
 
@@ -35,6 +35,8 @@ src/hooks/               Cross-feature client hooks
 src/lib/query/           TanStack Query client and future query utilities
 src/lib/utils/           Shared utility functions
 src/types/               Cross-feature types
+supabase/                Sales schemas and migrations
+scripts/sales-db.mjs     Sales-only database commands
 ```
 
 Keep route-specific UI near its route in `app/` or its feature in `src/features/`. Add feature folders as real product modules are built. Keep server-only data access in server modules; use TanStack Query for interactive client data, mutations, and cache invalidation. A query client is created per server request and reused in the browser. For server-prefetched queries, use TanStack's `HydrationBoundary` at the route that owns the data.

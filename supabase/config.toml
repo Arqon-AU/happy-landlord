@@ -1,0 +1,10 @@
+# This checkout owns only the Sales Supabase database. Key Manager Auth and its
+# schema/migrations remain in ../HLApp.
+project_id = "happy-landlord-sales"
+
+[db.migrations]
+enabled = true
+schema_paths = []
+
+[experimental.pgdelta]
+enabled = true

@@ -16,8 +16,9 @@ This is the working agreement for humans and AI agents changing this repository.
 | Framework | Next.js 16 App Router, React 19, TypeScript |
 | Styling | Tailwind CSS 4 through the installed Turbopack loader, CSS variables |
 | Client server-state | TanStack Query 5 and development-only Query Devtools |
-| Authentication | Supabase Auth with `@supabase/ssr` cookie sessions |
-| Linting | ESLint with `eslint-config-next` |
+| Authentication | Key Manager Supabase Auth with `@supabase/ssr` cookie sessions |
+| Sales data | Separate Sales Supabase project; secret key on the server only |
+| Linting | ESLint with `eslint-config-next`; exclude `supabase/` as in HLApp |
 | Package manager | npm; commit `package-lock.json` with dependency changes |
 
 Use the versions in `package.json` as authoritative. Before changing Next.js code, read the relevant guide in this project's `node_modules/next/dist/docs/`, as required by `AGENTS.md`. Follow upgrade reminders produced by this installed Next.js CLI. Do not replace the App Router with another router or add a second state/data library without a concrete need.
@@ -34,6 +35,8 @@ src/features/<feature>/  Feature-owned components, hooks, queries, types, and he
 src/hooks/               Hooks genuinely shared across features
 src/lib/query/           TanStack Query setup and cross-feature query helpers
 src/lib/supabase/        Browser/server Supabase clients and session refresh
+supabase/               Sales declarative schemas and versioned migrations
+scripts/sales-db.mjs    Sales-only database CLI wrapper
 src/lib/utils/           Small, feature-neutral utilities
 src/types/               Types shared by multiple features
 documents/               Repository architecture and working standards
@@ -50,8 +53,10 @@ Use `@/` imports for project-root paths. Use descriptive file names and consiste
 - Use server rendering for data needed to produce a route's first view. Use TanStack Query for client interactions, mutations, refetching, and cached server state. Keep query keys and query functions close to their feature.
 - `src/lib/query/get-query-client.ts` creates a fresh client on the server and reuses one in the browser. `src/components/layout/app-providers.tsx` owns the client provider. When a route prefetches client data, place `HydrationBoundary` at the route that owns it and avoid leaking data between requests.
 - Keep browser-only packages out of Server Components unless their documented integration supports that boundary. Validate inputs at the boundary where untrusted data enters.
-- `/portal` verifies Supabase claims on the server, then reads the approved `profiles` role and status under RLS to determine the view. Keep one login for agents and admins; never let a signup form assign an admin role. New profiles are agent requests requiring administrator approval.
-- Legal revisions and canonical paths come from `src/features/legal/legal-documents.json`. The signup trigger and HLApp legal constants must be updated with each revision. See `documents/AUTH_AND_LEGAL.md` before changing signup or policy text.
+- Key Manager Supabase owns Auth identity and its mobile app data. Sales data and Sales Portal roles/approval belong to the separate Sales Supabase project. Never infer Sales access from a Key Manager `profiles` role or status. Keep one login for agents and admins; only a verified Sales role may determine their portal view. New signup metadata sets `registration_source: 'sales_portal'` so the Key Manager trigger can avoid creating a mobile access request after its migration is deployed.
+- `SALES_SUPABASE_SECRET_KEY` bypasses Sales RLS. Use `src/lib/supabase/sales-server.ts` only from server data access code that verifies the Key Manager identity and authorizes each Sales operation. Return minimal data to UI components.
+- `supabase/schemas/` describes the Sales schema; `supabase/migrations/` holds every applied change. Generate and review migration SQL before `db:push`. Never run Sales schema commands against Key Manager. Its migrations remain in `../HLApp`. See `documents/SUPABASE.md`.
+- Legal revisions and canonical paths come from `src/features/legal/legal-documents.json`. See `documents/AUTH_AND_LEGAL.md` before changing signup or policy text.
 
 ## UI and accessibility
 
@@ -70,4 +75,4 @@ Use `@/` imports for project-root paths. Use descriptive file names and consiste
 
 ## Current limits
 
-The business and Key Manager landing pages, shared privacy route, email authentication, and protected portal entry points are established. Portal business tools are still to be implemented from explicit product requirements. The pending legal trigger migration and redirect allowlist must be applied before the new signup flow is used in production.
+The business and Key Manager landing pages, shared privacy route, email authentication, and protected portal entry points are established. Sales Portal roles and business tools still need the Sales database contract and migrations. The Key Manager `registration_source` trigger migration and Auth redirect allowlist must be deployed before the new signup flow is used in production.

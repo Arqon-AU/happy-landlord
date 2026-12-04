@@ -1,25 +1,23 @@
 # Authentication and legal rollout
 
-The web app uses the same Supabase project and `public.profiles` role/status model as `../HLApp`. Browser and server clients are in `src/lib/supabase/`. `proxy.ts` refreshes cookie sessions on auth and portal routes. Everyone signs in through `/login`; `/portal` verifies claims, reads the profile through RLS, and requires `status = approved`. The stored `agent` or `admin` role determines the portal view. Signup creates a pending agent request; it cannot grant administrator access.
+The web app uses the Key Manager Supabase project for Auth. Browser and server cookie clients are in `src/lib/supabase/`. `proxy.ts` refreshes sessions. Everyone signs in through `/login`, and `/portal` verifies Key Manager Auth claims. Sales Portal roles and approval must come from the separate Sales project. A Key Manager `profiles` row does not grant Sales access.
 
-## Public configuration
+## Signup and redirects
 
-Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `.env.local` and in the deployment environment. Use the project's publishable or legacy anon key, never a service-role key. The local `.env.local` was populated from HLApp's public values and is ignored by Git.
+Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the Key Manager project's public values. Set `SALES_SUPABASE_URL` and `SALES_SUPABASE_SECRET_KEY` to the separate Sales project on the server only. Never expose the Sales secret in a `NEXT_PUBLIC_` variable.
 
-Add these Supabase Auth redirect URLs in the dashboard:
+Allow these redirect URLs in the Key Manager Supabase Auth dashboard:
 
 - `http://localhost:3000/auth/callback`
 - `https://happylandlord.com.au/auth/callback`
 
-Email confirmations and magic links use `/auth/callback` to exchange their code for a cookie session. Magic sign-in does not create a new account. Password signup includes the legal acceptance metadata required by HLApp's `handle_new_user()` trigger.
+Email confirmation and magic links exchange their code for a cookie session at `/auth/callback`. Magic sign-in does not create a new account. Web signup sets `registration_source: 'sales_portal'` in Auth user metadata. The corresponding Key Manager `handle_new_user()` change is currently present in HLApp's declarative schema but **has no migration yet**. Until that migration is generated, reviewed, and applied in HLApp, the deployed trigger may still create a Key Manager access request for a Sales signup. Sales registration and approval need their own Sales database workflow; the current `/portal` deliberately does not infer authorization from Key Manager's profile.
 
-## Legal sources and versions
+## Legal content
 
 - `src/features/legal/legal-documents.json` is the canonical web manifest.
-- Key Manager terms retain revision `2026-06-18` and now live at `/keymanager/terms`.
-- The shared privacy policy was broadened from the Key Manager policy and has revision `2026-12-03` at `/privacy`.
-- `src/config/site.ts` builds the signup URLs from that manifest and `https://happylandlord.com.au`.
-- HLApp's `constants/legal.ts` points to these URLs and revisions.
-- HLApp's `supabase/migrations/20261203000001_shared_privacy_policy.sql` updates the signup trigger. It accepts both the new document bundle and the prior Netlify bundle so installed older mobile clients continue to register. The acknowledgement record stores the actual bundle submitted.
+- Key Manager terms are at `/keymanager/terms` (revision `2026-06-18`).
+- The shared privacy policy is at `/privacy` (revision `2026-12-03`).
+- `src/config/site.ts` builds the signup privacy URL from that manifest and `https://happylandlord.com.au`.
 
-Add Supabase redirect URLs, apply the HLApp migration, deploy the new web pages at the canonical domain, then release the updated mobile client. The migration accepts the legacy bundle throughout this rollout. Do not edit an already applied migration. A later legal revision requires a new migration and a coordinated update to the manifest and HLApp constants.
+The web signup records privacy acknowledgement metadata and requires a privacy checkbox. It does not ask Sales users to accept Key Manager terms. HLApp's latest `20261203000001_remove_signup_legal_tracking.sql` migration removes database-side signup legal validation and acknowledgements; do not describe the metadata as a trigger requirement. Coordinate any change to legal text or signup consent with the published documents and the separate Key Manager app.

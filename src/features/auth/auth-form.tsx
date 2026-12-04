@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { createClient } from "@/src/lib/supabase/browser";
-import { SIGNUP_LEGAL } from "@/src/config/site";
+import { SIGNUP_PRIVACY } from "@/src/config/site";
 
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const router = useRouter();
@@ -34,13 +34,10 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             emailRedirectTo: `${window.location.origin}/auth/callback`,
             data: {
               full_name: fullName.trim(),
-              terms_accepted: true,
-              terms_revision: SIGNUP_LEGAL.termsRevision,
-              terms_url: SIGNUP_LEGAL.termsUrl,
+              registration_source: "sales_portal",
               privacy_notice_acknowledged: true,
-              privacy_policy_revision: SIGNUP_LEGAL.privacyRevision,
-              privacy_policy_url: SIGNUP_LEGAL.privacyUrl,
-              signup_notice_revision: SIGNUP_LEGAL.noticeRevision,
+              privacy_policy_revision: SIGNUP_PRIVACY.privacyRevision,
+              privacy_policy_url: SIGNUP_PRIVACY.privacyUrl,
             },
           },
         });
@@ -52,7 +49,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           router.replace(next);
           router.refresh();
         } else {
-          setMessage("Check your email to confirm your account. An administrator must approve access before you can use the portal.");
+          setMessage("Check your email to confirm your account. Sales Portal access is managed separately.");
         }
       } else if (method === "magic") {
         const { error: authError } = await supabase.auth.signInWithOtp({
@@ -87,7 +84,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     <div className="mx-auto w-full max-w-md rounded-card border border-border bg-surface p-7 shadow-sm sm:p-9">
       <p className="text-sm font-semibold uppercase tracking-widest text-info">{mode === "signup" ? "Request access" : "Team portal"}</p>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight text-accent">{mode === "signup" ? "Create an account" : "Welcome back"}</h1>
-      <p className="mt-3 leading-7 text-text-muted">{mode === "signup" ? "New accounts start as agent requests and require administrator approval." : "Sign in with your email and password or request a magic link."}</p>
+      <p className="mt-3 leading-7 text-text-muted">{mode === "signup" ? "Create a shared account. Sales Portal access is managed separately." : "Sign in with your email and password or request a magic link."}</p>
       {mode === "login" && params.get("error") === "confirmation" && <p role="alert" className="mt-5 rounded-lg bg-danger-soft p-3 text-sm text-danger">This sign-in link could not be confirmed. Request a new link and try again.</p>}
       {mode === "login" && (
         <div className="mt-7 grid grid-cols-2 rounded-xl bg-accent-soft p-1 text-sm font-semibold">
@@ -99,7 +96,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         {mode === "signup" && <label className="block text-sm font-medium">Full name<input required autoComplete="name" value={fullName} onChange={(event) => setFullName(event.target.value)} className="mt-2 w-full rounded-xl border border-border-strong px-4 py-3 outline-none focus:border-accent" /></label>}
         <label className="block text-sm font-medium">Email<input required type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} className="mt-2 w-full rounded-xl border border-border-strong px-4 py-3 outline-none focus:border-accent" /></label>
         {(mode === "signup" || method === "password") && <label className="block text-sm font-medium">Password<input required type="password" minLength={6} autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} className="mt-2 w-full rounded-xl border border-border-strong px-4 py-3 outline-none focus:border-accent" /></label>}
-        {mode === "signup" && <label className="flex items-start gap-3 text-sm leading-6 text-text-muted"><input required type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 accent-accent" /><span>I agree to the <Link href="/keymanager/terms" className="font-semibold text-accent underline">Key Manager terms</Link> and acknowledge the <Link href="/privacy" className="font-semibold text-accent underline">privacy policy</Link>.</span></label>}
+        {mode === "signup" && <label className="flex items-start gap-3 text-sm leading-6 text-text-muted"><input required type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-1 accent-accent" /><span>I acknowledge the <Link href="/privacy" className="font-semibold text-accent underline">privacy policy</Link>.</span></label>}
         {error && <p role="alert" className="rounded-lg bg-danger-soft p-3 text-sm text-danger">{error}</p>}
         {message && <p role="status" className="rounded-lg bg-success-soft p-3 text-sm text-success">{message}</p>}
         <button disabled={busy} className="w-full rounded-xl bg-primary px-5 py-3 font-semibold text-primary-text hover:bg-primary-light disabled:opacity-60">{busy ? "Please wait…" : mode === "signup" ? "Create account" : method === "magic" ? "Email me a sign-in link" : "Sign in"}</button>

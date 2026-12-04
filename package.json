@@ -6,7 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:check": "node scripts/sales-db.mjs check",
+    "db:link": "node scripts/sales-db.mjs link",
+    "db:baseline": "node scripts/sales-db.mjs baseline",
+    "db:pull": "node scripts/sales-db.mjs pull",
+    "db:generate": "node scripts/sales-db.mjs generate",
+    "db:status": "node scripts/sales-db.mjs status",
+    "db:push": "node scripts/sales-db.mjs push",
+    "db:types": "node scripts/sales-db.mjs types"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -24,6 +32,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "supabase": "^3.5.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }
